@@ -94,3 +94,68 @@ if (slides.length > 0) {
   resetAutoplay();
 }
 
+// Compact floating preview for project thumbnails on home page
+const thumbImages = document.querySelectorAll('.project-thumb img');
+if (thumbImages.length > 0) {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'img-preview-backdrop';
+  backdrop.innerHTML = `
+    <div class="img-preview-card">
+      <button type="button" class="img-preview-close" aria-label="Close">&times;</button>
+      <button type="button" class="img-preview-prev" aria-label="Previous">&#10094;</button>
+      <img src="" alt="Preview" />
+      <button type="button" class="img-preview-next" aria-label="Next">&#10095;</button>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const previewImg = backdrop.querySelector('img');
+  const closeBtn = backdrop.querySelector('.img-preview-close');
+  const prevBtn = backdrop.querySelector('.img-preview-prev');
+  const nextBtn = backdrop.querySelector('.img-preview-next');
+
+  let currentGroup = [];
+  let currentIndex = 0;
+
+  const showPreviewAt = (index) => {
+    currentIndex = (index + currentGroup.length) % currentGroup.length;
+    previewImg.src = currentGroup[currentIndex].src;
+    previewImg.alt = currentGroup[currentIndex].alt;
+    const hasMultiple = currentGroup.length > 1;
+    prevBtn.style.display = hasMultiple ? 'flex' : 'none';
+    nextBtn.style.display = hasMultiple ? 'flex' : 'none';
+  };
+
+  const closePreview = () => backdrop.classList.remove('open');
+
+  thumbImages.forEach((img) => {
+    img.addEventListener('click', () => {
+      const container = img.closest('.project-thumb');
+      currentGroup = Array.from(container.querySelectorAll('img'));
+      showPreviewAt(currentGroup.indexOf(img));
+      backdrop.classList.add('open');
+    });
+  });
+
+  prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showPreviewAt(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showPreviewAt(currentIndex + 1);
+  });
+
+  closeBtn.addEventListener('click', closePreview);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closePreview();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') closePreview();
+    if (e.key === 'ArrowRight' && currentGroup.length > 1) showPreviewAt(currentIndex + 1);
+    if (e.key === 'ArrowLeft' && currentGroup.length > 1) showPreviewAt(currentIndex - 1);
+  });
+}
+
