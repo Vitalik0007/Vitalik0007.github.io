@@ -469,19 +469,37 @@ video {
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
+  background: linear-gradient(180deg, rgba(25, 34, 54, 0.92) 0%, var(--surface) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+}
+
 .project-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--border-accent);
   box-shadow: var(--shadow);
+}
+
+.project-card:hover::before {
+  opacity: 1;
 }
 
 .project-card.hidden {
@@ -491,7 +509,58 @@ video {
 .project-card.featured {
   grid-column: span 2;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.12), transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.16), transparent 50%),
+    #141c2f;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 32px rgba(99, 102, 241, 0.16);
+}
+
+.project-card.featured::before {
+  opacity: 1;
+  height: 3px;
+}
+
+.featured-thumb {
+  display: flex;
+  flex-direction: column;
+  background: #090d16;
+}
+
+.featured-thumb > img {
+  flex: 1;
+  min-height: 230px;
+}
+
+.featured-mini-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  background: rgba(9, 13, 22, 0.95);
+  border-top: 1px solid var(--border);
+}
+
+.featured-mini-strip img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.project-card.featured:hover .featured-mini-strip img {
+  opacity: 1;
+}
+
+.project-badge.featured-badge {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.92), rgba(16, 185, 129, 0.9));
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
 }
 
 .project-thumb {
